@@ -1,0 +1,17 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/finsider-ai"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/finsider-ai/homebrew-tap"
+      - run: brew style finsider-ai/tap/finsider
+      - run: brew install finsider-ai/tap/finsider
+      - run: brew test finsider-ai/tap/finsider
